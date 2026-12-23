@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8e8">
+  <meta name="description" content="Анкета вибору профілю навчання для учнів 9-х класів Роменського ліцею №1 ім. П. І. Калнишевського.">
+  <title>Вибір профілю навчання — Роменський ліцей №1</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #473d3a;
+      --muted: #82736d;
+      --line: #eadfd4;
+      --paper: #fffdf8;
+      --cream: #fff7df;
+      --yellow: #f4dfa0;
+      --yellow-deep: #b58b36;
+      --pink: #f8dce1;
+      --pink-deep: #b66f80;
+      --rose-ink: #744d56;
+      --success: #577763;
+      --danger: #a64d52;
+      --shadow: 0 22px 70px rgba(104, 76, 65, .10);
+      --radius-xl: 30px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: #fbf5e9; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      background:
+        radial-gradient(ellipse at 7% 8%, rgba(247, 220, 225, .72), transparent 34rem),
+        radial-gradient(ellipse at 92% 92%, rgba(245, 226, 173, .65), transparent 36rem),
+        linear-gradient(135deg, #fffaf0 0%, #fff5ef 54%, #fff8e8 100%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, input, textarea { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .page-shell {
+      width: min(1120px, calc(100% - 36px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: max(24px, env(safe-area-inset-top)) 0 max(28px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 4px 4px 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border: 1px solid rgba(181, 139, 54, .35);
+      border-radius: 16px;
+      color: #725a35;
+      background: linear-gradient(145deg, #fff5d5, #f9e2e6);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      box-shadow: 0 5px 16px rgba(130, 96, 68, .08);
+    }
+    .brand-title { margin: 0; font-size: clamp(14px, 1.7vw, 18px); font-weight: 700; line-height: 1.25; }
+    .brand-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.3; }
+    .top-note { color: var(--muted); font-size: 13px; text-align: right; }
+    .main-area { flex: 1; display: grid; place-items: center; }
+    .survey-card {
+      width: 100%;
+      max-width: 940px;
+      padding: clamp(24px, 5vw, 58px);
+      border: 1px solid rgba(224, 207, 190, .82);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 253, 248, .94);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .screen-meta { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
+    .eyebrow { color: var(--pink-deep); font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .step-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .progress-track { height: 5px; overflow: hidden; border-radius: 99px; background: #f1e9dd; margin: -12px 0 30px; }
+    .progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #eac6cf, #e8cd84); transition: width .25s ease; }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    h1 { margin: 0 0 18px; font-size: clamp(29px, 4.2vw, 46px); font-weight: 600; line-height: 1.13; letter-spacing: -.025em; }
+    h2 { margin: 0 0 14px; font-size: clamp(24px, 3.2vw, 34px); font-weight: 600; line-height: 1.2; }
+    h3 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; }
+    .lead { max-width: 760px; margin: 0; color: #665955; font-size: clamp(17px, 2vw, 21px); line-height: 1.62; }
+    .intro-emphasis { display: inline; color: #9c6573; font-weight: 700; letter-spacing: .025em; }
+    .section-intro { margin: 0 0 26px; color: #746660; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.55; }
+    .cluster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .cluster-card {
+      min-height: 122px;
+      padding: 19px 20px;
+      border: 1px solid #eee1d6;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #fffaf0, #fff5f3);
+    }
+    .cluster-card:nth-child(3n+2) { background: linear-gradient(135deg, #fff8e7, #fff8f6); }
+    .cluster-num { display: inline-grid; place-items: center; width: 27px; height: 27px; margin-bottom: 10px; border-radius: 9px; color: #795f42; background: #f8e9bd; font-size: 13px; font-weight: 700; }
+    .cluster-card p { margin: 7px 0 0; color: #786b64; font-size: 15px; line-height: 1.48; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 9px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label, .field-label { color: #544743; font-size: 17px; font-weight: 700; line-height: 1.35; }
+    .required { color: var(--pink-deep); }
+    .text-input {
+      width: 100%; min-height: 58px; padding: 15px 17px;
+      border: 1px solid #e3d5ca; border-radius: var(--radius-md);
+      outline: none; color: var(--ink); background: #fffefa;
+      font-size: 17px; transition: border-color .18s, box-shadow .18s, background .18s;
+    }
+    .text-input::placeholder { color: #b2a49b; }
+    .text-input:focus { border-color: #c98c9b; box-shadow: 0 0 0 4px rgba(201, 140, 155, .14); background: #fff; }
+    .field-hint { margin: 0; color: #8b7d76; font-size: 13px; line-height: 1.4; }
+    .field-error { min-height: 17px; margin: 0; color: var(--danger); font-size: 13px; }
+    .choice-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .choice-card {
+      position: relative; display: flex; align-items: flex-start; gap: 13px;
+      min-height: 69px; padding: 17px 18px;
+      border: 1px solid #e8dbd1; border-radius: 16px;
+      background: #fffefa; cursor: pointer;
+      transition: border-color .18s, background .18s, transform .18s, box-shadow .18s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choice-card:hover { border-color: #d8b2b9; box-shadow: 0 6px 18px rgba(120, 80, 75, .06); }
+    .choice-card:active { transform: scale(.995); }
+    .choice-card.selected { border-color: #c98c9b; background: linear-gradient(120deg, #fff8e9, #fff0f2); box-shadow: inset 0 0 0 1px rgba(201, 140, 155, .14); }
+    .choice-card input { width: 21px; height: 21px; flex: 0 0 21px; margin: 1px 0 0; accent-color: #b97888; cursor: pointer; }
+    .choice-text { min-width: 0; color: #534642; font-size: 16px; line-height: 1.45; }
+    .choice-desc { display: block; margin-top: 4px; color: #8a7a73; font-size: 13px; line-height: 1.4; }
+    .inline-field { margin-top: 14px; padding: 18px; border: 1px dashed #d9b7bd; border-radius: 16px; background: #fff8f6; }
+    .inline-field[hidden] { display: none; }
+    .profile-list { display: grid; gap: 10px; }
+    .profile-choice { min-height: 74px; }
+    .profile-code { display: inline-grid; place-items: center; min-width: 54px; min-height: 32px; margin-right: 7px; border-radius: 9px; color: #755d3b; background: #f7e8bd; font-size: 14px; font-weight: 700; }
+    .course-list { display: grid; gap: 13px; }
+    .course-choice { align-items: center; justify-content: space-between; gap: 15px; min-height: 82px; }
+    .course-select { display: flex; flex: 1; min-width: 0; align-items: center; gap: 13px; cursor: pointer; }
+    .course-select .course-name { color: #4f423e; font-size: 17px; font-weight: 700; line-height: 1.4; }
+    .course-link { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-height: 40px; padding: 8px 12px; border: 1px solid #ead4d8; border-radius: 11px; color: #965d6c; background: #fff8f6; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .course-link:hover, .course-link:focus-visible { color: #744654; border-color: #d5aab5; background: #fff0f2; outline: none; }
+    .course-link.unavailable { color: #a99a91; text-decoration-style: dotted; cursor: help; }
+    .selection-counter { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 8px 13px; border: 1px solid #eee0cf; border-radius: 99px; color: #786449; background: #fff7e5; font-size: 14px; }
+    .selection-counter strong { color: #9c6573; }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0 25px; }
+    .summary-item { padding: 14px 16px; border: 1px solid #eee2d8; border-radius: 14px; background: #fffaf2; }
+    .summary-label { display: block; margin-bottom: 5px; color: #8c7c73; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+    .summary-value { display: block; color: #514541; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+    .notice { padding: 16px 18px; border: 1px solid #e9ddc9; border-radius: 15px; color: #77664f; background: #fff8e9; font-size: 15px; line-height: 1.5; }
+    .status { margin: 17px 0 0; padding: 15px 17px; border-radius: 14px; font-size: 15px; line-height: 1.5; }
+    .status.success { color: #41664e; border: 1px solid #c9dfcf; background: #f2faf3; }
+    .status.error { color: #904c50; border: 1px solid #edd0d1; background: #fff5f4; }
+    .json-area { width: 100%; min-height: 235px; margin-top: 13px; padding: 14px; border: 1px solid #e5d8ca; border-radius: 13px; color: #544945; background: #fffefa; font-family: Consolas, Monaco, monospace; font-size: 13px; line-height: 1.45; resize: vertical; }
+    .json-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 11px; }
+    .footer-nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 32px; padding-top: 23px; border-top: 1px solid #eee5dc; }
+    .nav-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 56px; padding: 14px 26px; border: 1px solid transparent;
+      border-radius: 15px; cursor: pointer; font-size: 17px; font-weight: 700;
+      transition: transform .16s, box-shadow .16s, background .16s, opacity .16s;
+    }
+    .btn:focus-visible { outline: 3px solid rgba(183, 119, 136, .4); outline-offset: 3px; }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn-primary { color: #fffdf9; background: linear-gradient(110deg, #ad7482, #bd8290); box-shadow: 0 8px 18px rgba(173, 116, 130, .18); }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(110deg, #9f6675, #b47786); box-shadow: 0 10px 22px rgba(173, 116, 130, .24); }
+    .btn-secondary { color: #6e5b52; border-color: #e5d9ce; background: #fffefa; }
+    .btn-secondary:hover:not(:disabled) { background: #fff7ec; }
+    .btn:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; }
+    .btn-small { min-height: 44px; padding: 10px 16px; border-radius: 12px; font-size: 14px; }
+    .footer-note { margin: 17px 0 0; color: #9a8c83; font-size: 12px; line-height: 1.4; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .screen { animation: fade-in .22s ease both; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 720px) {
+      .page-shell { width: min(100% - 20px, 620px); padding-top: max(12px, env(safe-area-inset-top)); }
+      .topbar { padding: 4px 3px 14px; }
+      .top-note { display: none; }
+      .brand-mark { width: 42px; height: 42px; flex-basis: 42px; border-radius: 13px; }
+      .survey-card { padding: 23px 18px 21px; border-radius: 22px; }
+      .screen-meta { margin-bottom: 18px; }
+      .progress-track { margin-bottom: 24px; }
+      .cluster-grid, .choice-list, .form-grid, .summary-grid { grid-template-columns: 1fr; }
+      .cluster-card { min-height: auto; padding: 16px; }
+      .footer-nav { margin-top: 24px; padding-top: 18px; }
+      .btn { min-height: 55px; padding: 13px 19px; }
+      .nav-right { width: 100%; }
+      .nav-right .btn-primary { flex: 1; }
+      .footer-nav:has(.nav-right) { align-items: stretch; }
+      .course-choice { align-items: stretch; flex-direction: column; gap: 10px; }
+      .course-select { align-items: flex-start; }
+      .course-link { align-self: flex-start; margin-left: 34px; }
+    }
+    @media (max-width: 390px) {
+      .brand-title { font-size: 13px; }
+      .brand-subtitle { font-size: 11px; }
+      .survey-card { padding: 20px 14px 17px; }
+      .choice-card { padding: 15px 13px; }
+      .btn { font-size: 16px; }
+    }
+    @media (min-width: 1300px) {
+      .page-shell { width: min(1420px, calc(100% - 80px)); }
+      .survey-card { max-width: 1180px; padding: 64px 76px; }
+      .lead, .section-intro { font-size: 23px; }
+      .cluster-card { min-height: 145px; padding: 24px; }
+      .cluster-card p, .choice-text { font-size: 18px; }
+      .text-input { min-height: 68px; font-size: 20px; }
+      .choice-card { min-height: 78px; padding: 21px 23px; }
+      .btn { min-height: 64px; font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">РЛ №1</div>
+        <div>
+          <p class="brand-title">Роменський ліцей №1 ім. П. І. Калнишевського</p>
+          <p class="brand-subtitle">Анкета вибору профілю навчання</p>
+        </div>
+      </div>
+      <div class="top-note">Свідомий вибір · 10 клас</div>
+    </header>
+
+    <main class="main-area">
+      <section class="survey-card" id="surveyCard" aria-live="polite">
+        <div id="app"></div>
+      </section>
+    </main>
+    <p class="footer-note">Роменський ліцей №1 ім. П. І. Калнишевського</p>
+  </div>
+
+  <script>
+    /*
+      НАЛАШТУВАННЯ ПЕРЕД ПУБЛІКАЦІЄЮ
+      1. Адреси описів курсів відновлено з гіперпосилань вихідного DOCX.
+      2. Якщо сторінка буде опублікована як Google Apps Script HTML Service,
+         створіть серверну функцію saveSurvey(data) і залиште GAS_FUNCTION без змін.
+      3. Для окремого хостингу вкажіть URL вебзастосунку Apps Script у WEB_APP_URL;
+         його doPost(e) має читати JSON з e.postData.contents.
+    */
+    const CONFIG = {
+      WEB_APP_URL: "",
+      GAS_FUNCTION: "saveSurvey",
+      FORM_ID: "profile_choice_survey"
+    };
+
+    // Посилання перенесено безпосередньо з гіперпосилань вихідного DOCX.
+    const COURSE_LINKS = {
+      math_parameters: "https://drive.google.com/file/d/1fv5idTt-OU9D8QfPbKRPlcFJ8gZYoPr_/view?usp=sharing",
+      math_smart: "https://drive.google.com/file/d/1fv5idTt-OU9D8QfPbKRPlcFJ8gZYoPr_/view?usp=sharing",
+      chemistry_health: "https://drive.google.com/file/d/1e3T54lmpLxJQhGyBrbvPlbDCS5eiL54u/view?usp=sharing",
+      biology_landscape: "https://drive.google.com/file/d/11_dHDDLbWrm5gHeIR7VpullSrSYYQbAO/view?usp=sharing",
+      geography_tourism: "https://drive.google.com/file/d/1IwAeZavyJdbsqf0yQprHhQTId0y2VtrI/view?usp=sharing",
+      ai_society: "https://drive.google.com/file/d/1v29iVdzTx2QPGRjmfePcOF1lUb_8WlXL/view?usp=sharing",
+      language_around: "https://drive.google.com/file/d/1ix0ebdRf_waP5OsZOQhIavgrWRkv6PS7/view?usp=sharing",
+      women_writers: "https://drive.google.com/file/d/1UN6OMbgC6HxMHhrBPQu8cf7smAZBNSAa/view?usp=sharing",
+      english_travel: "https://drive.google.com/file/d/1fZpgCfIOXL_u0mGbJO7NoX0nyse8rSkq/view?usp=sharing",
+      english_business: "https://drive.google.com/file/d/1FScXiD6_qcgQ-hUo_o9j0NgYG6FIGygM/view?usp=sharing",
+      world_art_history: "https://drive.google.com/file/d/1K57yObQ9plV7VDwsJ2whqDpWuF2wLqMa/view?usp=sharing",
+      student_rights: "https://drive.google.com/file/d/1mmyc3wEXU-0VxFUdg37ydJHmM0jUIbif/view?usp=sharing",
+      media_literacy: "https://drive.google.com/file/d/1iKvXg4stRuSEOpaY33YqnMdritQ4sHyQ/view?usp=sharing",
+      second_language: "https://drive.google.com/file/d/1o5bxwvtVzZs4X6J_qBCEErrwbAMp_NJg/view?usp=sharing",
+      law: "https://drive.google.com/file/d/1Ur0vd-XSWEMYd_fiPZRUm0tNvv-fZnC0/view?usp=sharing",
+      public_speaking: "https://drive.google.com/file/d/1O6KyYPfMaLn_DMi4_7fjF29nxJi-157s/view?usp=sharing",
+      geography_dangers: "https://drive.google.com/file/d/1u1oD8eN_094jfQsVsS8GIOQMkQfZbLQH/view?usp=sharing",
+      science_plate: "https://drive.google.com/file/d/1A5t33YFs9s9M78VbPpSEN2vwoOfUxjcL/view?usp=sharing",
+      smart_boards: "https://drive.google.com/file/d/1_hYM3bdw5cXCv2yL8NqaHAX0Ye4uW7TY/view?usp=sharing",
+      word_problems: "https://drive.google.com/file/d/1mzzdKNgaC_k3NVqtXC8ZGzTTDpiKakTM/view?usp=sharing",
+      drama_theatre: "https://drive.google.com/file/d/1Lz4AbHRjQwlFETIqBB2GtlvMvtle25ZP/view?usp=sharing"
+    };
+
+    const CLUSTERS = [
+      { title: "STEM-кластер: з поглибленим вивченням математики", detail: "На поглибленому рівні вивчається алгебра і геометрія." },
+      { title: "STEM-кластер: з поглибленим вивченням хімії та біології", detail: "На поглибленому рівні вивчається хімія і біологія." },
+      { title: "STEM-кластер: з поглибленим вивченням географії та інформатики", detail: "На поглибленому рівні вивчається географія і інформатика." },
+      { title: "Мовно-літературний кластер: з поглибленим вивченням української мови та літератур", detail: "На поглибленому рівні вивчається українська мова, українська література і зарубіжна література." },
+      { title: "Мовно-літературний кластер: з поглибленим вивченням іноземної мови (англійська)", detail: "На поглибленому рівні вивчається англійська мова." },
+      { title: "Мовно-літературний кластер: з поглибленим вивченням двох іноземних мов (англійська та німецька)", detail: "На поглибленому рівні вивчається англійська і німецька мови." },
+      { title: "Соціально-гуманітарний кластер: з поглибленим вивченням історії та громадянської освіти", detail: "На поглибленому рівні вивчається історія України, всесвітня історія і громадянська освіта." }
+    ];
+
+    const PROFILES = [
+      { code: "МК", title: "з поглибленим вивченням математики", cluster: "STEM-кластер", courses: [
+        { id: "math_parameters", title: "Задачі з параметрами" },
+        { id: "math_smart", title: "SMART математика: задачі, які працюють" }
+      ]},
+      { code: "ХБ", title: "з поглибленим вивченням хімії та біології", cluster: "STEM-кластер", courses: [
+        { id: "chemistry_health", title: "Хімія для здоров'я людини" },
+        { id: "biology_landscape", title: "Біологічні основи ландшафтного дизайну" }
+      ]},
+      { code: "ГІН", title: "з поглибленим вивченням географії та інформатики", cluster: "STEM-кластер", courses: [
+        { id: "geography_tourism", title: "Туристична географія" },
+        { id: "ai_society", title: "Штучний інтелект і суспільство" }
+      ]},
+      { code: "УМЛ", title: "з поглибленим вивченням української мови та літератур", cluster: "Мовно-літературний кластер", courses: [
+        { id: "language_around", title: "Мова в просторі навколо нас" },
+        { id: "women_writers", title: "Письменниці-бунтарки" }
+      ]},
+      { code: "ІМ", title: "з поглибленим вивченням іноземної мови (англійська)", cluster: "Мовно-літературний кластер", courses: [
+        { id: "english_travel", title: "З іноземними мовами у світ подорожей та туризму" },
+        { id: "english_business", title: "Ділове спілкування іноземною мовою та публічні виступи" }
+      ]},
+      { code: "ДІМ", title: "з поглибленим вивченням двох іноземних мов (англійська та німецька)", cluster: "Мовно-літературний кластер", courses: [
+        { id: "english_travel", title: "З іноземними мовами у світ подорожей та туризму" },
+        { id: "english_business", title: "Ділове спілкування іноземною мовою та публічні виступи" }
+      ]},
+      { code: "ГІО", title: "з поглибленим вивченням історії та громадянської освіти", cluster: "Соціально-гуманітарний кластер", courses: [
+        { id: "world_art_history", title: "Історія світової художньої культури" },
+        { id: "student_rights", title: "Права та обов'язки учнівської молоді" }
+      ]}
+    ];
+
+    const NON_PROFILE_COURSES = [
+      { id: "media_literacy", title: "Медіаграмотність" },
+      { id: "second_language", title: "Друга іноземна мова – від перших кроків до активного спілкування" },
+      { id: "law", title: "Правознавство" },
+      { id: "public_speaking", title: "Мистецтво публічних виступів" },
+      { id: "geography_dangers", title: "Географія небезпек" },
+      { id: "science_plate", title: "Наука на тарілці" },
+      { id: "smart_boards", title: "Розумні плати: крок у світ електроніки та програмування" },
+      { id: "word_problems", title: "Текстові задачі" },
+      { id: "drama_theatre", title: "Драматургія і театр" }
+    ];
+
+    const DESTINATIONS = [
+      { id: "lyceum1", title: "Роменський ліцей №1 ім. П. І. Калнишевського" },
+      { id: "lyceum2", title: "Роменський ліцей №2 ім. академіка А. Ф. Йоффе" },
+      { id: "other", title: "Інше" }
+    ];
+    const CLASSES = ["9-А", "9-Б", "9-В", "9-Г", "9-Д"];
+    const STUDY_FORMS = ["Очна (денна)", "Сімейна"];
+
+    const state = {
+      screen: "welcome",
+      history: [],
+      student: { surname: "", firstName: "", patronymic: "" },
+      phone: "+380",
+      currentClass: "",
+      destination: "",
+      otherDestination: "",
+      studyForm: "",
+      profileCode: "",
+      profileCourseId: "",
+      nonProfileCourseIds: [],
+      submitting: false,
+      submitted: false,
+      showJson: false,
+      lastPayload: null
+    };
+
+    const app = document.getElementById("app");
+    let audioContext = null;
+    const SCREEN_META = {
+      welcome: { number: 1, label: "Вступ" },
+      clusters: { number: 2, label: "Профільні напрями" },
+      student: { number: 3, label: "Особисті дані" },
+      phone: { number: 4, label: "Контакт" },
+      currentClass: { number: 5, label: "Клас" },
+      destination: { number: 6, label: "Подальше навчання" },
+      studyForm: { number: 7, label: "Форма навчання" },
+      profile: { number: 8, label: "Профіль" },
+      profileCourse: { number: 9, label: "Профільний курс" },
+      nonProfile: { number: 10, label: "Курси за інтересами" },
+      send: { number: 10, label: "Завершення" },
+      done: { number: 10, label: "Завершення" }
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function playSelectionSound() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioContext) audioContext = new AudioContextClass();
+        if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(660, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.028, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + 0.09);
+      } catch (_) {
+        // Звук є необов'язковим: за відсутності Web Audio форма працює без нього.
+      }
+    }
+
+    function go(screen) {
+      state.history.push(state.screen);
+      state.screen = screen;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function back() {
+      if (!state.history.length || state.submitting) return;
+      state.screen = state.history.pop();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function studentValid() {
+      return [state.student.surname, state.student.firstName, state.student.patronymic]
+        .every(value => (String(value).match(/\p{L}/gu) || []).length >= 3);
+    }
+
+    function phoneValid() { return /^\+380\d{9}$/.test(state.phone.replace(/\s/g, "")); }
+    function destinationValid() { return !!state.destination && (state.destination !== "other" || state.otherDestination.trim().length > 0); }
+    function activeProfile() { return PROFILES.find(p => p.code === state.profileCode) || null; }
+    function activeProfileCourse() {
+      const profile = activeProfile();
+      return profile ? profile.courses.find(c => c.id === state.profileCourseId) || null : null;
+    }
+    function canContinue() {
+      switch (state.screen) {
+        case "welcome": case "clusters": return true;
+        case "student": return studentValid();
+        case "phone": return phoneValid();
+        case "currentClass": return !!state.currentClass;
+        case "destination": return destinationValid();
+        case "studyForm": return !!state.studyForm;
+        case "profile": return !!state.profileCode;
+        case "profileCourse": return !!activeProfileCourse();
+        case "nonProfile": return state.nonProfileCourseIds.length === 2;
+        default: return false;
+      }
+    }
+
+    function renderProgress() {
+      const meta = SCREEN_META[state.screen] || SCREEN_META.welcome;
+      const pct = state.screen === "welcome" ? 0 : Math.min(100, ((meta.number - 1) / 9) * 100);
+      return `
+        <div class="screen-meta">
+          <span class="eyebrow">${escapeHtml(meta.label)}</span>
+          <span class="step-count">Етап ${meta.number} з 10</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+    }
+
+    function renderClusters() {
+      return `<div class="cluster-grid">${CLUSTERS.map((item, index) => `
+        <article class="cluster-card">
+          <span class="cluster-num">${index + 1}</span>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.detail)}</p>
+        </article>`).join("")}</div>`;
+    }
+
+    function renderRadioOptions(name, options, selected, extraClass = "") {
+      return `<div class="choice-list ${extraClass}">${options.map(item => `
+        <label class="choice-card ${selected === item.id ? "selected" : ""}">
+          <input type="radio" name="${escapeHtml(name)}" value="${escapeHtml(item.id)}" ${selected === item.id ? "checked" : ""}>
+          <span class="choice-text">${escapeHtml(item.title)}</span>
+        </label>`).join("")}</div>`;
+    }
+
+    function renderCourseLink(courseId) {
+      const url = COURSE_LINKS[courseId];
+      if (url && /^https?:\/\//i.test(url)) {
+        return `<a class="course-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-course-link aria-label="Відкрити опис курсу в новій вкладці">Опис курсу ↗</a>`;
+      }
+      return `<span class="course-link unavailable" title="Посилання можна додати в налаштуваннях COURSE_LINKS">опис курсу</span>`;
+    }
+
+    function renderProfileOptions() {
+      return `<div class="profile-list">${PROFILES.map(profile => `
+        <label class="choice-card profile-choice ${state.profileCode === profile.code ? "selected" : ""}">
+          <input type="radio" name="profile" value="${escapeHtml(profile.code)}" ${state.profileCode === profile.code ? "checked" : ""}>
+          <span class="choice-text"><span class="profile-code">${escapeHtml(profile.code)}</span>${escapeHtml(profile.title)}</span>
+        </label>`).join("")}</div>`;
+    }
+
+    function renderProfileCourses() {
+      const profile = activeProfile();
+      if (!profile) return `<p class="notice">Спочатку оберіть профіль навчання.</p>`;
+      return `<div class="course-list">${profile.courses.map(course => `
+        <div class="choice-card course-choice ${state.profileCourseId === course.id ? "selected" : ""}">
+          <label class="course-select">
+            <input type="radio" name="profileCourse" value="${escapeHtml(course.id)}" ${state.profileCourseId === course.id ? "checked" : ""}>
+            <span class="course-name">${escapeHtml(course.title)}</span>
+          </label>
+          ${renderCourseLink(course.id)}
+        </div>`).join("")}</div>`;
+    }
+
+    function renderNonProfileCourses() {
+      const count = state.nonProfileCourseIds.length;
+      return `
+        <div class="selection-counter" aria-live="polite">Обрано: <strong>${count} з 2</strong></div>
+        <div class="course-list">${NON_PROFILE_COURSES.map(course => `
+          <div class="choice-card course-choice ${state.nonProfileCourseIds.includes(course.id) ? "selected" : ""}">
+            <label class="course-select">
+              <input type="checkbox" name="nonProfileCourse" value="${escapeHtml(course.id)}" ${state.nonProfileCourseIds.includes(course.id) ? "checked" : ""} ${count >= 2 && !state.nonProfileCourseIds.includes(course.id) ? "disabled" : ""}>
+              <span class="course-name">${escapeHtml(course.title)}</span>
+            </label>
+            ${renderCourseLink(course.id)}
+          </div>`).join("")}</div>`;
+    }
+
+    function renderDestination() {
+      return `
+        ${renderRadioOptions("destination", DESTINATIONS, state.destination)}
+        <div class="inline-field" id="otherDestinationField" ${state.destination === "other" ? "" : "hidden"}>
+          <div class="field">
+            <label for="otherDestination">Укажіть заклад, у якому плануєте продовжити навчання <span class="required">*</span></label>
+            <input class="text-input" id="otherDestination" name="otherDestination" type="text" maxlength="180" placeholder="Назва закладу" value="${escapeHtml(state.otherDestination)}" autocomplete="organization">
+          </div>
+        </div>`;
+    }
+
+    function renderStudent() {
+      return `
+        <div class="form-grid">
+          <div class="field full">
+            <label for="surname">Прізвище учня <span class="required">*</span></label>
+            <input class="text-input" id="surname" name="surname" type="text" maxlength="70" autocomplete="family-name" placeholder="Введіть прізвище" value="${escapeHtml(state.student.surname)}">
+            <p class="field-error" id="surnameError"></p>
+          </div>
+          <div class="field">
+            <label for="firstName">Ім'я учня <span class="required">*</span></label>
+            <input class="text-input" id="firstName" name="firstName" type="text" maxlength="70" autocomplete="given-name" placeholder="Введіть ім'я" value="${escapeHtml(state.student.firstName)}">
+            <p class="field-error" id="firstNameError"></p>
+          </div>
+          <div class="field">
+            <label for="patronymic">По батькові <span class="required">*</span></label>
+            <input class="text-input" id="patronymic" name="patronymic" type="text" maxlength="70" placeholder="Введіть по батькові" value="${escapeHtml(state.student.patronymic)}">
+            <p class="field-error" id="patronymicError"></p>
+          </div>
+        </div>`;
+    }
+
+    function renderPhone() {
+      return `
+        <div class="field">
+          <label for="phone">Номер телефону для зв'язку <span class="required">*</span></label>
+          <input class="text-input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="17" placeholder="+380 XX XXX XX XX" value="${escapeHtml(state.phone)}">
+          <p class="field-hint">Введіть 9 цифр після коду України +380.</p>
+          <p class="field-error" id="phoneError"></p>
+        </div>`;
+    }
+
+    function renderSummary() {
+      const fullName = [state.student.surname, state.student.firstName, state.student.patronymic].filter(Boolean).join(" ");
+      const destination = DESTINATIONS.find(item => item.id === state.destination);
+      const profile = activeProfile();
+      const profileCourse = activeProfileCourse();
+      const selectedNonProfile = NON_PROFILE_COURSES.filter(item => state.nonProfileCourseIds.includes(item.id));
+      const values = [
+        ["Учень", fullName || "—"],
+        ["Телефон", state.phone || "—"],
+        ["Клас", state.currentClass || "—"],
+        ["Заклад", destination ? destination.title + (state.destination === "other" ? `: ${state.otherDestination}` : "") : "—"]
+      ];
+      if (state.destination === "lyceum1") {
+        values.push(["Форма навчання", state.studyForm || "—"]);
+        values.push(["Профіль", profile ? `${profile.code} — ${profile.title}` : "—"]);
+        values.push(["Профільний курс", profileCourse ? profileCourse.title : "—"]);
+        values.push(["Курси за інтересами", selectedNonProfile.map(c => c.title).join("; ") || "—"]);
+      }
+      return `<div class="summary-grid">${values.map(([label, value]) => `
+        <div class="summary-item"><span class="summary-label">${escapeHtml(label)}</span><span class="summary-value">${escapeHtml(value)}</span></div>`).join("")}</div>`;
+    }
+
+    function renderContent() {
+      switch (state.screen) {
+        case "welcome":
+          return `
+            <div class="screen">
+              <div class="eyebrow">Профільне навчання · 10 клас</div>
+              <h1 style="margin-top:18px">Шановний дев'ятикласнику!</h1>
+              <p class="lead">Ознайомся із пропозиціями профільного навчання у десятому класі Роменського ліцею №1 ім. П. І. Калнишевського і зроби <span class="intro-emphasis">СВІДОМИЙ ВИБІР!</span></p>
+              <div style="height:24px"></div>
+              <div class="notice">Заповнення анкети допоможе врахувати твої освітні плани та зацікавлення.</div>
+            </div>`;
+        case "clusters":
+          return `<div class="screen"><h2>Пропозиції профільного навчання</h2><p class="section-intro">У десятому класі пропонуються такі напрями навчання:</p>${renderClusters()}</div>`;
+        case "student":
+          return `<div class="screen"><h2>Особисті дані</h2><p class="section-intro">Вкажи повністю прізвище, ім'я та по батькові.</p>${renderStudent()}</div>`;
+        case "phone":
+          return `<div class="screen"><h2>Контактний номер</h2><p class="section-intro">Залиш номер мобільного телефону для зв'язку.</p>${renderPhone()}</div>`;
+        case "currentClass":
+          return `<div class="screen"><h2>Клас навчання на даний час <span class="required">*</span></h2><p class="section-intro">Оберіть свій клас.</p>${renderRadioOptions("currentClass", CLASSES.map(c => ({ id: c, title: c })), state.currentClass)}</div>`;
+        case "destination":
+          return `<div class="screen"><h2>Де Ви плануєте продовжити навчання після закінчення 9-го класу? <span class="required">*</span></h2><p class="section-intro">Оберіть один варіант.</p>${renderDestination()}</div>`;
+        case "studyForm":
+          return `<div class="screen"><h2>Оберіть форму навчання <span class="required">*</span></h2><p class="section-intro">Оберіть один варіант.</p>${renderRadioOptions("studyForm", STUDY_FORMS.map(x => ({ id: x, title: x })), state.studyForm)}</div>`;
+        case "profile":
+          return `<div class="screen"><h2>Оберіть бажаний профіль навчання <span class="required">*</span></h2><p class="section-intro">Якщо Ви плануєте продовжити навчання в ліцеї №1 ім. П. І. Калнишевського, оберіть один профіль.</p>${renderProfileOptions()}</div>`;
+        case "profileCourse": {
+          const profile = activeProfile();
+          return `<div class="screen"><h2>${profile ? `Курс ${escapeHtml(profile.title)}` : "Профільний курс"}</h2><p class="section-intro">Оберіть профільний курс, який би Ви хотіли вивчати для поглиблення профілю навчання.</p>${renderProfileCourses()}</div>`;
+        }
+        case "nonProfile":
+          return `<div class="screen"><h2>Оберіть два непрофільні курси «для душі» <span class="required">*</span></h2><p class="section-intro">Оберіть рівно два курси, які Ви хотіли б відвідувати.</p>${renderNonProfileCourses()}</div>`;
+        case "send":
+          return `<div class="screen"><h2>Перевірте відповіді</h2><p class="section-intro">Анкета готова до надсилання. Переконайтеся, що дані вказано правильно.</p>${renderSummary()}<div class="notice">Натисніть «Надіслати відповіді», щоб передати дані до таблиці Google. Після отримання підтвердження з'явиться повідомлення про успішне надсилання.</div><div id="sendStatus" aria-live="polite"></div><div id="jsonPanel"></div></div>`;
+        case "done":
+          return `<div class="screen"><div class="eyebrow">Анкету отримано</div><h2 style="margin-top:16px">Дякуємо за відповідь!</h2><p class="lead">Ваш вибір успішно передано. Можете закрити цю сторінку.</p><div style="height:22px"></div><div class="status success">Дані анкети прийнято сервером.</div></div>`;
+        default: return `<div class="screen"><h2>Анкета</h2></div>`;
+      }
+    }
+
+    function renderFooter() {
+      if (state.screen === "done") return "";
+      const isSend = state.screen === "send";
+      const backButton = state.history.length && !state.submitting
+        ? `<button type="button" class="btn btn-secondary" data-action="back">Назад</button>` : `<span></span>`;
+      const primary = isSend
+        ? `<button type="button" class="btn btn-primary" data-action="submit" ${state.submitting ? "disabled" : ""}>${state.submitting ? "Надсилання…" : "Надіслати відповіді"}<span aria-hidden="true">→</span></button>`
+        : `<button type="button" class="btn btn-primary" data-action="next" ${canContinue() ? "" : "disabled"}>Далі <span aria-hidden="true">→</span></button>`;
+      return `<div class="footer-nav">${backButton}<div class="nav-right">${primary}</div></div>`;
+    }
+
+    function render() {
+      app.innerHTML = `${state.screen === "welcome" ? "" : renderProgress()}${renderContent()}${renderFooter()}`;
+      if (state.screen === "student") updateStudentErrors();
+      if (state.screen === "phone") updatePhoneError();
+      if (state.screen === "send" && state.showJson) renderJsonPanel();
+    }
+
+    function updateStudentErrors() {
+      const fields = ["surname", "firstName", "patronymic"];
+      const labels = { surname: "Прізвище", firstName: "Ім'я", patronymic: "По батькові" };
+      for (const field of fields) {
+        const input = document.getElementById(field);
+        const error = document.getElementById(field + "Error");
+        if (!input || !error) continue;
+        const count = (input.value.match(/\p{L}/gu) || []).length;
+        error.textContent = input.value && count < 3 ? `${labels[field]} має містити не менше 3 літер.` : "";
+      }
+    }
+
+    function updatePhoneError() {
+      const input = document.getElementById("phone");
+      const error = document.getElementById("phoneError");
+      if (input && error) error.textContent = input.value && !phoneValid() ? "Введіть коректний номер: +380 та 9 цифр." : "";
+    }
+
+    function updateContinueButton() {
+      const button = app.querySelector('[data-action="next"]');
+      if (button) button.disabled = !canContinue();
+    }
+
+    function normalizePhone(value) {
+      let digits = String(value).replace(/\D/g, "");
+      if (digits.startsWith("380")) digits = digits.slice(3);
+      else if (digits.startsWith("0")) digits = digits.slice(1);
+      digits = digits.slice(0, 9);
+      return "+380" + digits;
+    }
+
+    function next() {
+      if (!canContinue()) return;
+      switch (state.screen) {
+        case "welcome": go("clusters"); break;
+        case "clusters": go("student"); break;
+        case "student": go("phone"); break;
+        case "phone": go("currentClass"); break;
+        case "currentClass": go("destination"); break;
+        case "destination":
+          if (state.destination === "lyceum1") go("studyForm");
+          else go("send");
+          break;
+        case "studyForm": go("profile"); break;
+        case "profile": go("profileCourse"); break;
+        case "profileCourse": go("nonProfile"); break;
+        case "nonProfile": go("send"); break;
+      }
+    }
+
+    function buildPayload() {
+      const profile = activeProfile();
+      const profileCourse = activeProfileCourse();
+      const destination = DESTINATIONS.find(item => item.id === state.destination) || null;
+      const fullName = [state.student.surname, state.student.firstName, state.student.patronymic].join(" ").trim();
+      const includeExtended = state.destination === "lyceum1";
+      return {
+        formId: CONFIG.FORM_ID,
+        responseId: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `resp-${Date.now()}-${Math.random().toString(16).slice(2, 10)}`,
+        submittedAt: new Date().toISOString(),
+        student: {
+          surname: state.student.surname.trim(),
+          firstName: state.student.firstName.trim(),
+          patronymic: state.student.patronymic.trim(),
+          fullName
+        },
+        phone: state.phone.replace(/\s/g, ""),
+        currentClass: state.currentClass,
+        futureStudy: {
+          id: state.destination,
+          institution: destination ? destination.title : "",
+          otherInstitution: state.destination === "other" ? state.otherDestination.trim() : ""
+        },
+        studyForm: includeExtended ? state.studyForm : null,
+        profile: includeExtended && profile ? {
+          code: profile.code,
+          title: profile.title,
+          cluster: profile.cluster
+        } : null,
+        profileCourse: includeExtended && profileCourse ? {
+          id: profileCourse.id,
+          title: profileCourse.title
+        } : null,
+        nonProfileCourses: includeExtended
+          ? NON_PROFILE_COURSES.filter(item => state.nonProfileCourseIds.includes(item.id)).map(item => ({ id: item.id, title: item.title }))
+          : []
+      };
+    }
+
+    function setSendStatus(message, kind) {
+      const target = document.getElementById("sendStatus");
+      if (target) target.innerHTML = `<div class="status ${kind}">${escapeHtml(message)}</div>`;
+    }
+
+    function renderJsonPanel() {
+      const target = document.getElementById("jsonPanel");
+      if (!target || !state.lastPayload) return;
+      target.innerHTML = `
+        <div class="notice" style="margin-top:15px">Сервер не налаштовано. Нижче сформовано JSON-колекцію: її можна скопіювати або завантажити та передати до Google Apps Script після налаштування підключення.</div>
+        <textarea class="json-area" id="jsonPreview" readonly aria-label="JSON відповіді анкети"></textarea>
+        <div class="json-actions">
+          <button type="button" class="btn btn-secondary btn-small" data-action="copy-json">Скопіювати JSON</button>
+          <button type="button" class="btn btn-secondary btn-small" data-action="download-json">Завантажити JSON</button>
+        </div>`;
+      document.getElementById("jsonPreview").value = JSON.stringify(state.lastPayload, null, 2);
+    }
+
+    function showLocalJson() {
+      state.showJson = true;
+      state.submitting = false;
+      const button = app.querySelector('[data-action="submit"]');
+      if (button) button.disabled = false;
+      setSendStatus("Відповіді зібрано. Передавання не виконано: не вказано адресу сервера та не виявлено google.script.run.", "error");
+      renderJsonPanel();
+    }
+
+    function submitSuccess(result) {
+      state.submitting = false;
+      if (result && result.ok === false) {
+        setSendStatus(result.message || "Сервер не підтвердив отримання даних.", "error");
+        const button = app.querySelector('[data-action="submit"]');
+        if (button) button.disabled = false;
+        return;
+      }
+      state.submitted = true;
+      state.screen = "done";
+      render();
+    }
+
+    function submitError(error) {
+      state.submitting = false;
+      const message = error && error.message ? error.message : "Не вдалося передати відповіді. Перевірте підключення та спробуйте ще раз.";
+      setSendStatus(message, "error");
+      const button = app.querySelector('[data-action="submit"]');
+      if (button) { button.disabled = false; button.textContent = "Повторити надсилання →"; }
+    }
+
+    async function submitSurvey() {
+      if (state.submitting || state.submitted) return;
+      state.lastPayload = buildPayload();
+      state.showJson = false;
+      state.submitting = true;
+      const button = app.querySelector('[data-action="submit"]');
+      if (button) { button.disabled = true; button.textContent = "Надсилання…"; }
+      const status = document.getElementById("sendStatus");
+      if (status) status.innerHTML = "";
+      const jsonPanel = document.getElementById("jsonPanel");
+      if (jsonPanel) jsonPanel.innerHTML = "";
+
+      // Основний сценарій для сторінки, відкритої через Google Apps Script HTML Service.
+      if (window.google && google.script && google.script.run) {
+        try {
+          const runner = google.script.run
+            .withSuccessHandler(submitSuccess)
+            .withFailureHandler(submitError);
+          runner[CONFIG.GAS_FUNCTION](state.lastPayload);
+        } catch (error) {
+          submitError(error);
+        }
+        return;
+      }
+
+      // Альтернативний сценарій для окремого хостингу через URL вебзастосунку Apps Script.
+      if (CONFIG.WEB_APP_URL) {
+        try {
+          const response = await fetch(CONFIG.WEB_APP_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(state.lastPayload),
+            redirect: "follow"
+          });
+          const text = await response.text();
+          let result = {};
+          try { result = text ? JSON.parse(text) : {}; } catch (_) { result = { message: text }; }
+          if (!response.ok) throw new Error(`Помилка сервера: ${response.status}`);
+          if (result && result.ok === false) throw new Error(result.message || "Сервер відхилив дані.");
+          submitSuccess(result);
+        } catch (error) {
+          submitError(error);
+        }
+        return;
+      }
+
+      showLocalJson();
+    }
+
+    app.addEventListener("input", event => {
+      const target = event.target;
+      if (target.name === "surname" || target.name === "firstName" || target.name === "patronymic") {
+        state.student[target.name] = target.value;
+        updateStudentErrors();
+        updateContinueButton();
+      } else if (target.name === "phone") {
+        const cursorAtEnd = target.selectionStart === target.value.length;
+        state.phone = normalizePhone(target.value);
+        target.value = state.phone;
+        if (cursorAtEnd) target.setSelectionRange(target.value.length, target.value.length);
+        updatePhoneError();
+        updateContinueButton();
+      } else if (target.name === "otherDestination") {
+        state.otherDestination = target.value;
+        updateContinueButton();
+      }
+    });
+
+    app.addEventListener("change", event => {
+      const target = event.target;
+      if (target.matches('input[type="radio"]')) {
+        playSelectionSound();
+        if (target.name === "currentClass") state.currentClass = target.value;
+        if (target.name === "destination") state.destination = target.value;
+        if (target.name === "studyForm") state.studyForm = target.value;
+        if (target.name === "profile") {
+          state.profileCode = target.value;
+          state.profileCourseId = "";
+        }
+        if (target.name === "profileCourse") state.profileCourseId = target.value;
+        render();
+      } else if (target.matches('input[type="checkbox"][name="nonProfileCourse"]')) {
+        playSelectionSound();
+        if (target.checked) {
+          if (state.nonProfileCourseIds.length < 2) state.nonProfileCourseIds.push(target.value);
+        } else {
+          state.nonProfileCourseIds = state.nonProfileCourseIds.filter(id => id !== target.value);
+        }
+        render();
+      }
+    });
+
+    app.addEventListener("click", async event => {
+      const link = event.target.closest("[data-course-link]");
+      if (link) event.stopPropagation();
+      const actionElement = event.target.closest("[data-action]");
+      if (!actionElement) return;
+      const action = actionElement.dataset.action;
+      if (action === "next") next();
+      if (action === "back") back();
+      if (action === "submit") submitSurvey();
+      if (action === "copy-json") {
+        const text = state.lastPayload ? JSON.stringify(state.lastPayload, null, 2) : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          setSendStatus("JSON скопійовано до буфера обміну.", "success");
+        } catch (_) {
+          const area = document.getElementById("jsonPreview");
+          if (area) { area.focus(); area.select(); }
+          setSendStatus("Автоматичне копіювання недоступне. Виділіть текст у полі JSON і скопіюйте його вручну.", "error");
+        }
+      }
+      if (action === "download-json" && state.lastPayload) {
+        const blob = new Blob([JSON.stringify(state.lastPayload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = "anketa-vybir-profiliu.json";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        URL.revokeObjectURL(url);
+      }
+    });
+
+    render();
+    // Для перевірки/інтеграції можна отримати поточну структуру з консолі браузера:
+    // window.getSurveyJSON() — повертає JSON-об'єкт після проходження анкети.
+    window.getSurveyJSON = () => buildPayload();
+  </script>
+</body>
+</html>
