@@ -984,6 +984,66 @@
       }
     });
 
+    // Захист від випадкового натискання системної кнопки «Назад» на телефоні.
+    // Перший перехід назад закриває відкрите вікно опису курсу; інакше
+    // користувач підтверджує вихід із незавершеної анкети.
+    let allowBrowserBack = false;
+
+    function pushSurveyBackGuard() {
+      try {
+        const currentState = window.history.state;
+        const nextState = currentState && typeof currentState === "object"
+          ? { ...currentState, __profileSurveyBackGuard: true }
+          : { __profileSurveyBackGuard: true };
+        window.history.pushState(nextState, "", window.location.href);
+      } catch (error) {
+        // Якщо середовище забороняє pushState, сама анкета продовжує працювати.
+        console.warn("Не вдалося встановити захист кнопки «Назад».", error);
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      // Дозволений вихід після підтвердження або після успішного надсилання.
+      if (allowBrowserBack) return;
+
+      if (state.submitted) {
+        // Прибираємо службовий запис історії, щоб після успішного надсилання
+        // кнопка «Назад» одразу повертала користувача на попередню сторінку.
+        allowBrowserBack = true;
+        window.history.back();
+        return;
+      }
+
+      if (!previewModal.hidden) {
+        closeCoursePreview();
+        pushSurveyBackGuard();
+        return;
+      }
+
+      const shouldLeave = window.confirm("Введені дані буде втрачено. Повернутися?");
+      if (shouldLeave) {
+        // popstate вже прибрав службовий запис; ще один крок назад
+        // переводить браузер на сторінку, з якої відкрили анкету.
+        allowBrowserBack = true;
+        window.history.back();
+      } else {
+        // Користувач скасував вихід: відновлюємо захисний запис історії.
+        pushSurveyBackGuard();
+      }
+    });
+
+    // Якщо браузер повернув незавершену анкету з BFCache, відновлюємо захист.
+    window.addEventListener("pageshow", event => {
+      if (event.persisted && !state.submitted) {
+        allowBrowserBack = false;
+        pushSurveyBackGuard();
+      }
+    });
+
+    // Додатковий запис історії потрібен, щоб перше натискання «Назад»
+    // можна було обробити, не залишаючи сторінку одразу.
+    pushSurveyBackGuard();
+
     render();
     // Для перевірки/інтеграції можна отримати поточну структуру з консолі браузера:
     // window.getSurveyJSON() — повертає JSON-об'єкт після проходження анкети.
