@@ -290,16 +290,8 @@
   </div>
 
   <script>
-    /*
-      НАЛАШТУВАННЯ ПЕРЕД ПУБЛІКАЦІЄЮ
-      1. Описи курсів показуються у вбудованому вікні; Google Drive не відкривається.
-      2. Якщо сторінка буде опублікована як Google Apps Script HTML Service,
-         створіть серверну функцію saveSurvey(data) і залиште GAS_FUNCTION без змін.
-      3. Для окремого хостингу вкажіть URL вебзастосунку Apps Script у WEB_APP_URL;
-         його doPost(e) має читати JSON з e.postData.contents.
-    */
     const CONFIG = {
-      WEB_APP_URL: "",
+      WEB_APP_URL: "https://script.google.com/macros/s/AKfycbyJWuaz23nC318RQVZl-RW90DYwOlqRAb4hjYieQrgHnEZRa2Da7yjz2LREtf_4fILAeA/exec",
       GAS_FUNCTION: "saveSurvey",
       FORM_ID: "profile_choice_survey"
     };
@@ -383,7 +375,8 @@
       submitting: false,
       submitted: false,
       showJson: false,
-      lastPayload: null
+      lastPayload: null,
+      receipt: null
     };
 
     const app = document.getElementById("app");
@@ -439,6 +432,7 @@
 
     function back() {
       if (!state.history.length || state.submitting) return;
+      if (state.screen === "send") state.lastPayload = null;
       state.screen = state.history.pop();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -637,8 +631,11 @@
           return `<div class="screen"><h2>Оберіть два непрофільні курси «для душі» <span class="required">*</span></h2><p class="section-intro">Оберіть рівно два курси, які Ви хотіли б відвідувати.</p>${renderNonProfileCourses()}</div>`;
         case "send":
           return `<div class="screen"><h2>Перевірте відповіді</h2><p class="section-intro">Анкета готова до надсилання. Переконайтеся, що дані вказано правильно.</p>${renderSummary()}<div class="notice">Натисніть «Надіслати відповіді», щоб передати дані до таблиці Google. Після отримання підтвердження з'явиться повідомлення про успішне надсилання.</div><div id="sendStatus" aria-live="polite"></div><div id="jsonPanel"></div></div>`;
-        case "done":
-          return `<div class="screen"><div class="eyebrow">Анкету отримано</div><h2 style="margin-top:16px">Дякуємо за відповідь!</h2><p class="lead">Ваш вибір успішно передано. Можете закрити цю сторінку.</p><div style="height:22px"></div><div class="status success">Дані анкети прийнято сервером.</div></div>`;
+        case "done": {
+          const receiptId = state.receipt ? escapeHtml(state.receipt.id) : "—";
+          const rowNumber = state.receipt ? escapeHtml(state.receipt.rowNumber) : "—";
+          return `<div class="screen"><div class="eyebrow">Анкету отримано</div><h2 style="margin-top:16px">Дякуємо за відповідь!</h2><p class="lead">Ваш вибір успішно передано. Можете закрити цю сторінку.</p><div style="height:22px"></div><div class="status success">Дані відправлено, id=${receiptId}.</div><p class="field-hint" style="margin-top:10px">Запис підтверджено сервером. Рядок у таблиці: ${rowNumber}.</p></div>`;
+        }
         default: return `<div class="screen"><h2>Анкета</h2></div>`;
       }
     }
@@ -779,12 +776,26 @@
 
     function submitSuccess(result) {
       state.submitting = false;
-      if (result && result.ok === false) {
-        setSendStatus(result.message || "Сервер не підтвердив отримання даних.", "error");
+      const expectedResponseId = state.lastPayload && state.lastPayload.responseId;
+      const validReceipt = result && result.ok === true &&
+        expectedResponseId && result.responseId === expectedResponseId &&
+        /^\d+$/.test(String(result.id || "")) &&
+        Number.isInteger(Number(result.rowNumber)) && Number(result.rowNumber) >= 2;
+
+      // Не вважаємо надсилання успішним, доки сервер не повернув
+      // ID саме цього запиту та номер реально записаного рядка.
+      if (!validReceipt) {
+        setSendStatus((result && result.message) || "Сервер не підтвердив запис рядка до таблиці. Спробуйте ще раз.", "error");
         const button = app.querySelector('[data-action="submit"]');
-        if (button) button.disabled = false;
+        if (button) { button.disabled = false; button.textContent = "Повторити надсилання →"; }
         return;
       }
+
+      state.receipt = {
+        id: String(result.id),
+        rowNumber: Number(result.rowNumber),
+        duplicate: Boolean(result.duplicate)
+      };
       state.submitted = true;
       state.screen = "done";
       render();
@@ -800,7 +811,7 @@
 
     async function submitSurvey() {
       if (state.submitting || state.submitted) return;
-      state.lastPayload = buildPayload();
+      if (!state.lastPayload) state.lastPayload = buildPayload();
       state.showJson = false;
       state.submitting = true;
       const button = app.querySelector('[data-action="submit"]');
